@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Boinky</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="card">
+  <header>
+    <svg class="avatar" viewBox="20 8 160 164" aria-hidden="true">
+      <defs>
+        <radialGradient id="h" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d6d9e0"/></radialGradient>
+        <radialGradient id="b" cx="34%" cy="30%" r="75%"><stop offset="0" stop-color="#ffd7ad"/><stop offset=".4" stop-color="#ff9a3d"/><stop offset="1" stop-color="#c24c06"/></radialGradient>
+      </defs>
+      <rect x="97" y="27" width="6" height="30" rx="3" fill="#c3c7cf"/>
+      <circle cx="100" cy="22" r="11" fill="url(#b)"/>
+      <circle cx="28" cy="112" r="11" fill="#d9dce3"/><circle cx="172" cy="112" r="11" fill="#d9dce3"/>
+      <rect x="30" y="52" width="140" height="114" rx="48" fill="url(#h)"/>
+      <rect x="50" y="82" width="100" height="53" rx="26.5" fill="#101217"/>
+      <rect x="75.5" y="96" width="13" height="26" rx="6.5" fill="#e9f7ff"/>
+      <rect x="111.5" y="96" width="13" height="26" rx="6.5" fill="#e9f7ff"/>
+    </svg>
+    <div class="title">
+      <strong>Boinky</strong>
+      <span id="greet">your desk buddy</span>
+    </div>
+    <button class="icon close" id="close" title="Close (Esc)">✕</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button data-tab="notes" class="active">📝 Notes</button>
+    <button data-tab="reminders">⏰ Remind</button>
+    <button data-tab="focus">🎯 Focus</button>
+    <button data-tab="settings">⚙️</button>
+  </nav>
+
+  <!-- NOTES -->
+  <section id="tab-notes" class="tab active">
+    <div class="composer">
+      <textarea id="noteInput" rows="2" placeholder="Jot something down…  (Ctrl+Enter to save)"></textarea>
+      <div class="row">
+        <div class="swatches" id="noteColors"></div>
+        <button class="primary" id="addNote">Add note</button>
+      </div>
+    </div>
+    <div class="list" id="notes"></div>
+    <p class="empty" id="notesEmpty">No notes yet. Pin one to your desktop with 📌</p>
+  </section>
+
+  <!-- REMINDERS -->
+  <section id="tab-reminders" class="tab">
+    <div class="composer">
+      <input id="remText" placeholder="Remind me to…" maxlength="200">
+      <div class="chips" id="remChips">
+        <button data-min="5">5 min</button>
+        <button data-min="15">15 min</button>
+        <button data-min="30">30 min</button>
+        <button data-min="60">1 hour</button>
+        <button data-min="120">2 hours</button>
+        <button data-tomorrow="9">Tomorrow 9 AM</button>
+      </div>
+      <div class="row">
+        <input type="datetime-local" id="remAt">
+        <label class="check"><input type="checkbox" id="remDaily"> daily</label>
+        <button class="primary" id="addRem">Set</button>
+      </div>
+    </div>
+    <div class="list" id="reminders"></div>
+    <p class="empty" id="remEmpty">No reminders. Boinky will jump around and ring when it's time ⏰</p>
+  </section>
+
+  <!-- FOCUS -->
+  <section id="tab-focus" class="tab">
+    <div class="focus">
+      <div class="ring">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="prog" id="ring"/></svg>
+        <div class="time"><span id="fTime">25:00</span><small id="fLabel">ready to focus</small></div>
+      </div>
+      <div class="chips center" id="fPresets">
+        <button data-min="15">15 min</button>
+        <button data-min="25" class="sel">25 min</button>
+        <button data-min="45">45 min</button>
+        <button data-min="60">60 min</button>
+        <button data-min="5" data-kind="break">☕ 5 min break</button>
+      </div>
+      <button class="primary big" id="fStart">Start focus</button>
+      <p class="hint">Boinky sits quietly with you, shows a timer and celebrates when you finish 🎉</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <div class="settings">
+      <label class="toggle"><span>🔊 Sound effects</span><input type="checkbox" data-set="sound"><i></i></label>
+      <label class="slider"><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-set="volume"></label>
+      <label class="toggle"><span>🤖 Robot voice when talking</span><input type="checkbox" data-set="voice"><i></i></label>
+      <label class="toggle win-only"><span>🎧 Dance to music</span><input type="checkbox" data-set="musicDance"><i></i></label>
+      <label class="toggle"><span>🤫 Quiet mode (no bubbles)</span><input type="checkbox" data-set="quiet"><i></i></label>
+      <div class="field"><span>Antenna color</span><div class="swatches" id="accents"></div></div>
+      <div class="field"><span>Size</span>
+        <div class="seg" data-seg="size"><button data-v="small">S</button><button data-v="medium">M</button><button data-v="large">L</button></div>
+      </div>
+      <div class="field"><span>Home</span>
+        <div class="seg" data-seg="home"><button data-v="ground" id="homeGround">Taskbar</button><button data-v="island">Top island</button></div>
+      </div>
+      <label class="toggle"><span>🚀 Start at login</span><input type="checkbox" data-set="launchAtLogin"><i></i></label>
+      <p class="tips"><b>Tips:</b> tap Boinky once to poke, twice for a backflip, three times for this panel. Drag & throw it. Hover to pet it.</p>
+      <p class="brand">Boinky · made with ♥ by <b>TechyZnCode</b></p>
+    </div>
+  </section>
+</div>
+<script src="panel.js"></script>
+</body>
+</html>
